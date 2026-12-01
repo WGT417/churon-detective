@@ -1,4 +1,4 @@
-const VER = '2612011508';
+const VER = '2612011511';
 // 등장인물 그림 (SVG, 직접 그림). mood: n 보통 · h 기쁨 · s 놀람 · a 화남 · x 쓰러짐
 const INK = '#2b2b33', SK = '#ffdcbf', SKD = '#f3bf98';
 const svg = (inner) => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -457,7 +457,7 @@ async function login(id, name) {
     S = remote && (!local || (remote.t || 0) >= (local.t || 0)) ? remote : normalize(local);
     S.id = id; S.name = name;
     LS.set('chuton_login', { id, name });
-    save();
+    save(); msg('');
     if (isNew) { sfx('ok'); await talk(PROLOGUE); showMap(); } else { sfx('ok'); showMap(); toast(`${name} 탐정, 이어서 수사하자!`); }
   } catch (e) {
     console.warn('login', e);
