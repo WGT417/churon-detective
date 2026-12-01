@@ -1,0 +1,17 @@
+{
+  "name": "추론 탐정단 · 중1 국어 4단원",
+  "short_name": "추론 탐정단",
+  "description": "중1 국어 4단원 기말고사 대비 수사 게임",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121a29",
+  "theme_color": "#121a29",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

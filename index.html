@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>추론 탐정단 · 중1 국어 4단원</title>
+<meta name="description" content="중1 국어 4단원 기말고사 대비 수사 게임">
+<meta name="theme-color" content="#121a29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="추론 탐정단">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2612011505">
+</head>
+<body>
+<div id="app"></div>
+<div id="dlg" hidden>
+  <button class="btn small ghost dlg-skip">대화 넘기기 ▶▶</button>
+  <div class="dlg-in">
+    <div class="dlg-por"></div>
+    <div class="dlg-box"><div class="dlg-name"></div><div class="dlg-text"></div><div class="dlg-count"></div><div class="dlg-next"><span class="kbd">클릭 또는 Space ▼</span><span class="tch">화면을 톡 ▼</span></div></div>
+  </div>
+</div>
+
+<div id="modal" hidden></div>
+
+<div id="tbv" hidden>
+  <div class="tbv-bar"><span class="tbv-p"></span><button class="btn small ghost tbv-prev">◀ 앞쪽</button><button class="btn small ghost tbv-next">뒤쪽 ▶</button><button class="btn small go tbv-x">닫기 ✕</button></div>
+  <div class="tbv-img"><img alt="교과서 쪽"></div>
+</div>
+
+<div id="toast"></div>
+<div id="fx"></div>
+<script>window.FBP = new Promise((r) => (window.__fbResolve = r));</script>
+<script src="assets/config.js?v=2612011505"></script>
+<script src="assets/game.js?v=2612011505"></script>
+<script type="module" src="assets/fb.js?v=2612011505"></script>
+</body>
+</html>
