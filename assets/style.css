@@ -44,6 +44,11 @@ body{overscroll-behavior:none}
 /* 시작 화면 */
 .title{align-items:center;justify-content:center;text-align:center;gap:1.1em;padding:1em;overflow:auto}
 .logo-sub{font-family:Jua,sans-serif;opacity:.85;font-size:1.05em}
+.brand{display:inline-block;font-family:Jua,sans-serif;background:#fff;color:#e8590c;padding:.08em .75em;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.3);letter-spacing:.02em}
+.brand.big{font-size:1.25em;margin-bottom:.35em;transform:rotate(-3deg)}
+.byline{font-size:.8em;opacity:.8;text-align:center;padding:.2em 0 1em}
+.byline .brand{font-size:.95em;margin-right:.3em;box-shadow:none}
+.cert-brand{position:absolute;left:1em;top:1em;transform:rotate(-8deg);font-size:1.1em;background:#e8590c;color:#fff}
 .logo h1{font-size:clamp(2.8em,7.5vw,5em);margin:.05em 0 .1em;color:#ffd43b;letter-spacing:.04em;text-shadow:0 .07em 0 #c25e00,0 .15em 0 rgba(0,0,0,.4)}
 .logo-cases{display:flex;gap:.5em;justify-content:center;flex-wrap:wrap;font-family:Jua,sans-serif}
 .logo-cases span{padding:.25em .9em;border-radius:999px}

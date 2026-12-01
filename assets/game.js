@@ -1,4 +1,4 @@
-const VER = '2612011505';
+const VER = '2612011508';
 // 등장인물 그림 (SVG, 직접 그림). mood: n 보통 · h 기쁨 · s 놀람 · a 화남 · x 쓰러짐
 const INK = '#2b2b33', SK = '#ffdcbf', SKD = '#f3bf98';
 const svg = (inner) => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -394,7 +394,7 @@ function showTB() {
 // ───────────────────────── 시작 화면
 function showTitle() {
   const el = screen('title');
-  el.innerHTML = `<div class="logo"><div class="logo-sub">중1 국어 4단원 · 기말고사 대비 수사 게임</div><h1>추론 탐정단</h1>
+  el.innerHTML = `<div class="logo"><div class="brand big">우겸T</div><div class="logo-sub">중1 국어 4단원 · 기말고사 대비 수사 게임</div><h1>추론 탐정단</h1>
       <div class="logo-cases"><span class="c1">사건 1 「달콤한 광고의 꼼수」</span><span class="c2">사건 2 「카페인 사건」</span></div></div>
     <div class="cast">${[['admon', 'h'], ['owl', 'h'], ['me', 'n'], ['cafe', 'n']].map(([k, m]) => `<div class="cast-c ${k}">${CHAR[k].svg(m)}<span>${k === 'me' ? '탐정 (나)' : CHAR[k].name}</span></div>`).join('')}</div>
     <div class="start"></div>
@@ -511,7 +511,8 @@ function showMap() {
         }).join('')}</ol></section>`;
     }).join('')}</div>
     <footer class="mfoot"><button class="btn cards">📒 단서 도감 <b>${S.cards.length}/${Object.keys(CARDS).length}</b></button><button class="btn wrong">📝 오답 노트 <b>${S.wrong.length}</b></button><button class="btn tbk">📖 교과서</button>
-      <button class="btn ghost snd">${S.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button><button class="btn ghost home">🏠 처음 화면</button></footer>`;
+      <button class="btn ghost snd">${S.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button><button class="btn ghost home">🏠 처음 화면</button></footer>
+    <div class="byline"><span class="brand">우겸T</span> 추론 탐정단 · 중1 국어 4단원</div>`;
   $$('.node button', el).forEach((b) => (b.onclick = () => {
     const ci = +b.dataset.c, si = +b.dataset.s;
     if (!unlocked(CASES[ci], si)) { sfx('soft'); toast('앞 스테이지를 먼저 해결해야 열려요!', 'bad'); shake(b); return; }
@@ -914,7 +915,8 @@ async function finishStage(G) {
     <div class="res-stats"><div class="rs"><b>${G.score}</b>점수</div><div class="rs"><b>${G.right}</b>맞힌 수</div><div class="rs"><b>${G.maxCombo}</b>최고 콤보</div><div class="rs"><b>+${gain}</b>경험치</div></div>
     ${r1 > r0 ? `<div class="rankup">🎖️ 새 칭호 획득! <b>${RANKS[r1][1]}</b></div>` : ''}
     ${newCards.length ? `<div class="res-cards"><div class="rc-h">새 단서 카드 ${newCards.length}장 획득! <small>(단서 도감에 저장됨)</small></div><div class="newcards">${newCards.map((c) => cardHTML(c)).join('')}</div></div>` : ''}
-    <div class="res-b"><button class="btn ghost again">↻ 다시 하기</button><button class="btn ghost map">🗺️ 지도</button>${last ? '' : `<button class="btn go big next">다음: ${esc(C.stages[si + 1].name)} ▶</button>`}</div>`;
+    <div class="res-b"><button class="btn ghost again">↻ 다시 하기</button><button class="btn ghost map">🗺️ 지도</button>${last ? '' : `<button class="btn go big next">다음: ${esc(C.stages[si + 1].name)} ▶</button>`}</div>
+    <div class="byline"><span class="brand">우겸T</span> 추론 탐정단</div>`;
   $$('.res-stars span', el).forEach((s, j) => setTimeout(() => { s.classList.add(j < stars ? 'on' : 'off'); if (j < stars) sfx('star', j); }, 350 + j * 380));
   setTimeout(() => { if (stars === 3) confetti(60); if (r1 > r0 || caseSolved) sfx('win'); }, 1500);
   $$('.newcards .ccard', el).forEach((c, j) => { c.style.animationDelay = 1.4 + j * 0.25 + 's'; setTimeout(() => sfx('card'), 1400 + j * 250); c.onclick = () => modal(cardHTML(c.dataset.id, true), 'small'); });
@@ -931,7 +933,8 @@ function failScreen(G) {
   sfx('lose');
   el.innerHTML = `<div class="res-por">${CHAR.owl.svg('s')}</div><h1 class="res-h bad">수사 실패…</h1><div class="res-sub">하트를 모두 잃었어. 하지만 탐정은 포기하지 않지!</div>
     <div class="tipbox">틀린 문제는 <b>오답 노트</b>에 모아 뒀어. 교과서를 다시 보고 도전해 보자.</div>
-    <div class="res-b"><button class="btn ghost map">🗺️ 지도</button><button class="btn ghost wrong">📝 오답 노트</button><button class="btn go big again">↻ 다시 도전</button></div>`;
+    <div class="res-b"><button class="btn ghost map">🗺️ 지도</button><button class="btn ghost wrong">📝 오답 노트</button><button class="btn go big again">↻ 다시 도전</button></div>
+    <div class="byline"><span class="brand">우겸T</span> 추론 탐정단</div>`;
   $('.map', el).onclick = showMap; $('.wrong', el).onclick = showWrong;
   $('.again', el).onclick = () => playStage(ci, si, { again: true });
   void st;
@@ -940,11 +943,12 @@ function failScreen(G) {
 function showCert() {
   const el = screen('cert');
   const d = new Date();
-  el.innerHTML = `<div class="certbox"><div class="cert-h">임 명 장</div><div class="cert-por">${CHAR.me.svg('h')}</div>
+  el.innerHTML = `<div class="certbox"><div class="brand cert-brand">우겸T</div><div class="cert-h">임 명 장</div><div class="cert-por">${CHAR.me.svg('h')}</div>
     <div class="cert-n">${S.id ? esc(S.id) + ' ' : ''}${esc(S.name)} 탐정</div><p>위 탐정은 「달콤한 광고의 꼼수」 사건과 「카페인 사건」을 추론과 타당한 근거로 모두 해결하였기에 <b>추론 탐정단 명탐정</b>으로 임명합니다.</p>
     <div class="cert-s"><span>${STAR} ${totalStars()} / ${ALL_STAGES.length * 3}</span><span>📒 ${S.cards.length}장</span><span>🎖️ ${RANKS[rankOf(S.xp)][1]}</span></div>
-    <div class="cert-d">${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. &nbsp; 추론 탐정단 반장 부엉</div><div class="cert-owl">${CHAR.owl.svg('h')}</div></div>
-    <div class="res-b"><button class="btn go big map">🗺️ 지도로</button></div>`;
+    <div class="cert-d">${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. &nbsp; 우겸T 추론 탐정단 반장 부엉</div><div class="cert-owl">${CHAR.owl.svg('h')}</div></div>
+    <div class="res-b"><button class="btn go big map">🗺️ 지도로</button></div>
+    <div class="byline"><span class="brand">우겸T</span> 추론 탐정단</div>`;
   confetti(120); sfx('win');
   $('.map', el).onclick = showMap;
 }

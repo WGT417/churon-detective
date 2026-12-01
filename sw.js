@@ -1,5 +1,5 @@
 // 오프라인 캐시: 한 번 받은 화면·교과서 쪽은 인터넷이 없어도 열림. 학생 기록 저장(Firebase)은 건드리지 않음.
-const VER = '2612011505';
+const VER = '2612011508';
 const CACHE = 'churon-' + VER;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'assets/style.css?v=' + VER, 'assets/game.js?v=' + VER, 'assets/config.js?v=' + VER, 'assets/fb.js?v=' + VER, 'assets/content.bin?v=' + VER];
