@@ -1,4 +1,4 @@
-const VER = '2612011511';
+const VER = '2612091330';
 // 등장인물 그림 (SVG, 직접 그림). mood: n 보통 · h 기쁨 · s 놀람 · a 화남 · x 쓰러짐
 const INK = '#2b2b33', SK = '#ffdcbf', SKD = '#f3bf98';
 const svg = (inner) => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -398,7 +398,7 @@ function showTitle() {
       <div class="logo-cases"><span class="c1">사건 1 「달콤한 광고의 꼼수」</span><span class="c2">사건 2 「카페인 사건」</span></div></div>
     <div class="cast">${[['admon', 'h'], ['owl', 'h'], ['me', 'n'], ['cafe', 'n']].map(([k, m]) => `<div class="cast-c ${k}">${CHAR[k].svg(m)}<span>${k === 'me' ? '탐정 (나)' : CHAR[k].name}</span></div>`).join('')}</div>
     <div class="start"></div>
-    <div class="foot">교과서 162~169쪽 · 184~201쪽 &nbsp;|&nbsp; 소리가 나요 🔊</div>`;
+    <div class="foot">교과서 162~169쪽 · 184~193쪽 &nbsp;|&nbsp; 소리가 나요 🔊</div>`;
   const box = $('.start', el);
   const last = ME || LS.get('chuton_login');
   const form = () => {
@@ -425,6 +425,14 @@ function showTitle() {
     $('.cont', box).onclick = () => login(last.id, last.name);
     $('.other', box).onclick = form;
   } else form();
+}
+
+// 예전 기록 정리: 지금 게임에 없는 카드(시험 범위 밖으로 뺀 것)·교과서 쪽 오답은 지우고, 이미 깬 스테이지의 새 카드는 채워 줌
+function tidy() {
+  const pages = tbPages();
+  S.cards = S.cards.filter((c) => CARDS[c]);
+  S.wrong = S.wrong.filter((w) => !w.p || pages.includes(+w.p));
+  ALL_STAGES.forEach((st) => { if (S.stars[st.id]) (st.cards || []).forEach((c) => { if (!S.cards.includes(c)) S.cards.push(c); }); });
 }
 
 // 로그인: 학번+이름 → 기록 불러오기 → 이어하기
@@ -455,7 +463,7 @@ async function login(id, name) {
       await loadContent(api);
     } else await loadContent(null);
     S = remote && (!local || (remote.t || 0) >= (local.t || 0)) ? remote : normalize(local);
-    S.id = id; S.name = name;
+    S.id = id; S.name = name; tidy();
     LS.set('chuton_login', { id, name });
     save(); msg('');
     if (isNew) { sfx('ok'); await talk(PROLOGUE); showMap(); } else { sfx('ok'); showMap(); toast(`${name} 탐정, 이어서 수사하자!`); }
@@ -463,7 +471,7 @@ async function login(id, name) {
     console.warn('login', e);
     const ck = LS.get('chuton_ck');
     if (ONLINE && local && ck) { // 인터넷이 끊겨도 이 기기 기록으로 계속
-      try { await loadContent(null); S = normalize(local); S.id = id; S.name = name; netState('off'); showMap(); toast('오프라인이에요. 연결되면 저장돼요.'); return; } catch (e2) { /* 아래로 */ }
+      try { await loadContent(null); S = normalize(local); S.id = id; S.name = name; tidy(); netState('off'); showMap(); toast('오프라인이에요. 연결되면 저장돼요.'); return; } catch (e2) { /* 아래로 */ }
     }
     ME = prevME; if (box) box.classList.remove('busy');
     msg('연결이 잘 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.'); sfx('soft');
