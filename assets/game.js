@@ -1,4 +1,4 @@
-const VER = '2612091330';
+const VER = '2612111226';
 // 등장인물 그림 (SVG, 직접 그림). mood: n 보통 · h 기쁨 · s 놀람 · a 화남 · x 쓰러짐
 const INK = '#2b2b33', SK = '#ffdcbf', SKD = '#f3bf98';
 const svg = (inner) => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -264,7 +264,6 @@ function toast(msg, kind = '') { const e = h('div', 'toast ' + kind, md(msg)); $
 async function banner(big, small = '') { const e = h('div', 'banner', `<b>${esc(big)}</b>${small ? `<span>${esc(small)}</span>` : ''}`); fxLayer().append(e); sfx('tap'); await sleep(1300); e.remove(); }
 async function countdown() { for (const t of ['3', '2', '1', '시작!']) { const e = h('div', 'count', t); fxLayer().append(e); sfx(t === '시작!' ? 'ok' : 'tap'); await sleep(t === '시작!' ? 500 : 520); e.remove(); } }
 
-const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z" fill="#ff5c7a" stroke="#fff" stroke-width="1.6"/></svg>';
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.7.7-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.7z" fill="#ffd43b" stroke="#e67700" stroke-width="1.2" stroke-linejoin="round"/></svg>';
 const VAULT = `<svg viewBox="0 0 200 200"><rect x="6" y="6" width="188" height="188" rx="18" fill="#343a40"/><rect x="20" y="20" width="160" height="160" rx="10" fill="#ffe066"/>
   <g fill="#f59f00" stroke="#e67700" stroke-width="2"><ellipse cx="70" cy="140" rx="20" ry="8"/><ellipse cx="70" cy="132" rx="20" ry="8"/><ellipse cx="70" cy="124" rx="20" ry="8"/><ellipse cx="128" cy="140" rx="20" ry="8"/><ellipse cx="128" cy="132" rx="20" ry="8"/></g>
@@ -541,11 +540,10 @@ function rqHTML(prompt, extra = '') { return `<div class="rq"><div class="rq-por
 
 function newGame(ci, si) {
   const C = CASES[ci], st = C.stages[si];
-  const G = { ci, si, C, st, hearts: 3, score: 0, combo: 0, maxCombo: 0, right: 0, miss: 0, alive: true, round: 0 };
+  const G = { ci, si, C, st, score: 0, combo: 0, maxCombo: 0, right: 0, miss: 0, alive: true, round: 0 };
   G.where = `사건 ${C.no} · ${st.name}`;
   G.hud = () => {
     const el = $('.hud'); if (!el) return;
-    $('.hearts', el).innerHTML = [0, 1, 2].map((i) => `<span class="${i < G.hearts ? '' : 'lost'}">${HEART}</span>`).join('');
     const cb = $('.combo', el); cb.textContent = G.combo >= 2 ? `${G.combo} 콤보!` : ''; cb.classList.toggle('hot', G.combo >= 3);
     $('.score', el).textContent = `${G.score}점`;
   };
@@ -556,14 +554,14 @@ function newGame(ci, si) {
     if (el) { const [x, y] = centerOf(el); floatText(`+${pts + bonus}${G.combo >= 3 ? ` · ${G.combo}콤보` : ''}`, x, y, 'good'); }
     S.stats.right++; save();
   };
+  // 틀려도 끝까지 도전: 하트(목숨) 없음. 틀리면 콤보만 끊기고, 해설을 보여 주고 오답 노트에 모음
   G.hurt = (note) => {
-    G.combo = 0; G.miss++; G.hearts = Math.max(0, G.hearts - 1); G.hud(); sfx('bad'); vib([40, 60, 40]); flash('red'); shake($('.stage'));
+    G.combo = 0; G.miss++; G.hud(); sfx('bad'); vib([40, 60, 40]); flash('red'); shake($('.stage'));
     S.stats.wrong++;
     if (note) addWrong({ ...note, where: G.where }); else save();
-    if (G.hearts <= 0) G.alive = false;
   };
-  G.wrong = async (note) => { G.hurt(note); await feedback(note); if (!G.alive) { failScreen(G); await never(); } };
-  G.slip = async (note, msg) => { G.hurt(note); toast(msg, 'bad'); if (!G.alive) { await sleep(1100); failScreen(G); await never(); } };
+  G.wrong = async (note) => { G.hurt(note); await feedback(note); };
+  G.slip = async (note, msg) => { G.hurt(note); toast(msg, 'bad'); };
   G.ok = async (el) => { G.good(el); await sleep(700); };
   return G;
 }
@@ -589,7 +587,7 @@ async function playStage(ci, si, o = {}) {
   const G = newGame(ci, si);
   S.last = { c: ci, s: si }; S.stats.plays++; save();
   const el = screen('play ' + C.id + (st.boss ? ' bossst' : ''));
-  el.innerHTML = `<div class="hud"><button class="btn small ghost back">◀ 지도</button><div class="ht"><small>사건 ${C.no}</small>${st.icon} ${esc(st.name)}</div><div class="combo"></div><div class="hearts"></div><div class="score"></div></div>
+  el.innerHTML = `<div class="hud"><button class="btn small ghost back">◀ 지도</button><div class="ht"><small>사건 ${C.no}</small>${st.icon} ${esc(st.name)}</div><div class="combo"></div><div class="score"></div></div>
     <div class="prog"><i></i></div><div class="stage-wrap"><div class="stage"></div></div><span class="net hudnet"></span>`;
   $$('.net', el).forEach(netPaint);
   $('.back', el).onclick = async () => { if (await confirmBox('수사를 멈추고 지도로 돌아갈까요?\n(이번 판 기록은 사라져요)', '지도로', '계속 수사')) { G.alive = false; showMap(); } };
@@ -887,7 +885,7 @@ ROUNDS.boss = async (R, G) => {
       else if (ratio === 0) { attack(); G.hurt({ q: t.w, a: t.a, p: t.p }); }
       else addWrong({ q: t.w, a: t.a, p: t.p, where: G.where });
       await new Promise((res) => { $('.next', pane).onclick = res; });
-      if (!G.alive) { failScreen(G); await never(); }
+      if (!G.alive) return;
       if (ratio < 1) {
         await speak('흥, 그 정도로는 어림없지!', 'a');
         pane.innerHTML = '<div class="qbox"></div>';
@@ -910,7 +908,9 @@ ROUNDS.boss = async (R, G) => {
 async function finishStage(G) {
   const { C, st, ci, si } = G;
   if (st.outro) await talk(st.outro);
-  const stars = Math.max(1, G.hearts), prev = S.stars[st.id] || 0;
+  // 별 = 정답률: 90% 이상 ★★★, 70% 이상 ★★, 그 밖에 ★ (끝까지 하면 최소 별 하나)
+  const tries = G.right + G.miss, acc = tries ? G.right / tries : 1;
+  const stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1, prev = S.stars[st.id] || 0;
   S.stars[st.id] = Math.max(prev, stars);
   const gain = G.score + stars * 30, r0 = rankOf(S.xp); S.xp += gain; const r1 = rankOf(S.xp);
   const newCards = (st.cards || []).filter((c) => !S.cards.includes(c)); S.cards.push(...newCards); S.stats.clears++; save();
@@ -920,7 +920,9 @@ async function finishStage(G) {
   el.innerHTML = `<div class="res-por">${st.boss ? CHAR[C.boss].svg('x') : CHAR.owl.svg('h')}</div>
     <h1 class="res-h">${st.boss ? `사건 ${C.no} 해결!` : '스테이지 클리어!'}</h1><div class="res-sub">${esc(st.icon + ' ' + st.name)}</div>
     <div class="res-stars">${[0, 1, 2].map(() => `<span>${STAR}</span>`).join('')}</div>
-    <div class="res-stats"><div class="rs"><b>${G.score}</b>점수</div><div class="rs"><b>${G.right}</b>맞힌 수</div><div class="rs"><b>${G.maxCombo}</b>최고 콤보</div><div class="rs"><b>+${gain}</b>경험치</div></div>
+    <div class="res-rule">정답률 ${Math.round(acc * 100)}% · ★★★ 90% 이상 · ★★ 70% 이상</div>
+    <div class="res-stats"><div class="rs"><b>${G.score}</b>점수</div><div class="rs"><b>${G.right}</b>맞힌 수</div><div class="rs"><b>${G.miss}</b>틀린 수</div><div class="rs"><b>${G.maxCombo}</b>최고 콤보</div><div class="rs"><b>+${gain}</b>경험치</div></div>
+    ${G.miss ? '<div class="res-tip">틀린 문제는 📝 오답 노트에 모아 뒀어요. 다시 하면 별을 더 받을 수 있어요!</div>' : ''}
     ${r1 > r0 ? `<div class="rankup">🎖️ 새 칭호 획득! <b>${RANKS[r1][1]}</b></div>` : ''}
     ${newCards.length ? `<div class="res-cards"><div class="rc-h">새 단서 카드 ${newCards.length}장 획득! <small>(단서 도감에 저장됨)</small></div><div class="newcards">${newCards.map((c) => cardHTML(c)).join('')}</div></div>` : ''}
     <div class="res-b"><button class="btn ghost again">↻ 다시 하기</button><button class="btn ghost map">🗺️ 지도</button>${last ? '' : `<button class="btn go big next">다음: ${esc(C.stages[si + 1].name)} ▶</button>`}</div>
@@ -933,19 +935,6 @@ async function finishStage(G) {
   if (!last) $('.next', el).onclick = () => playStage(ci, si + 1);
   const bothSolved = CASES.every((K) => (S.stars[K.stages[K.stages.length - 1].id] || 0) > 0);
   if (bothSolved && !S.finale) { S.finale = true; save(); await sleep(2600); await talk(FINALE); showCert(); }
-}
-
-function failScreen(G) {
-  const { ci, si, st } = G;
-  const el = screen('fail');
-  sfx('lose');
-  el.innerHTML = `<div class="res-por">${CHAR.owl.svg('s')}</div><h1 class="res-h bad">수사 실패…</h1><div class="res-sub">하트를 모두 잃었어. 하지만 탐정은 포기하지 않지!</div>
-    <div class="tipbox">틀린 문제는 <b>오답 노트</b>에 모아 뒀어. 교과서를 다시 보고 도전해 보자.</div>
-    <div class="res-b"><button class="btn ghost map">🗺️ 지도</button><button class="btn ghost wrong">📝 오답 노트</button><button class="btn go big again">↻ 다시 도전</button></div>
-    <div class="byline"><span class="brand">우겸T</span> 추론 탐정단</div>`;
-  $('.map', el).onclick = showMap; $('.wrong', el).onclick = showWrong;
-  $('.again', el).onclick = () => playStage(ci, si, { again: true });
-  void st;
 }
 
 function showCert() {

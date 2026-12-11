@@ -125,9 +125,6 @@ body{overscroll-behavior:none}
 .hud{display:flex;align-items:center;gap:.7em;padding:.6em .9em .5em}
 .hud .ht{flex:1;min-width:0;font-family:Jua,sans-serif;font-size:1.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud .ht small{font-size:.65em;background:rgba(255,255,255,.15);padding:.1em .6em;border-radius:999px;margin-right:.5em;vertical-align:middle}
-.hearts{display:flex;gap:.12em}
-.hearts svg{width:1.7em;height:1.7em}
-.hearts .lost svg{opacity:.22;filter:grayscale(1)}
 .combo{font-family:Jua,sans-serif;color:#ffd43b;min-width:4.5em;text-align:right}
 .combo.hot{animation:pulse .5s}
 .score{font-family:Jua,sans-serif;background:rgba(255,255,255,.12);padding:.15em .8em;border-radius:999px;min-width:4em;text-align:center}
@@ -293,6 +290,8 @@ body{overscroll-behavior:none}
 .res-stars span{width:3.6em;transform:scale(0)}
 .res-stars span.on{animation:starin .5s forwards}
 .res-stars span.off{animation:starin .5s forwards;filter:grayscale(1) brightness(.5);opacity:.5}
+.res-rule{font-size:.8em;opacity:.75;margin-top:-.3em}
+.res-tip{font-size:.85em;background:rgba(255,255,255,.08);border-radius:999px;padding:.3em 1em}
 .res-stats{display:flex;gap:.6em;flex-wrap:wrap;justify-content:center}
 .rs{background:rgba(255,255,255,.08);border-radius:1em;padding:.45em 1em;font-size:.85em}
 .rs b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:1.6em;color:#ffd43b}
@@ -412,7 +411,7 @@ body{overscroll-behavior:none}
 @keyframes countin{0%{transform:translate(-50%,-50%) scale(1.8);opacity:0}30%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{opacity:0}}
 @keyframes dropin{from{transform:translateY(-30px) rotate(-3deg);opacity:0}to{transform:rotate(-.6deg);opacity:1}}
 @media (max-width:560px){
-  .hud{gap:.4em;padding:.5em .6em .4em}.hud .ht small{display:none}.hearts svg{width:1.4em;height:1.4em}.combo{min-width:0;font-size:.85em}
+  .hud{gap:.4em;padding:.5em .6em .4em}.hud .ht small{display:none}.combo{min-width:0;font-size:.85em}
   .stage-wrap{padding:.6em .6em .8em}.rq-por{display:none}.rq-b::before{display:none}
   .bpor{width:42vw}.bside{padding:.6em}.arena{gap:.6em}
   .dlg-por{width:28vw}.dlg-box{font-size:1em;padding:1.2em 1em 1.6em}
